@@ -1760,3 +1760,7 @@ sayShow(r.top>VH*.35?0:Math.max(sK,sAuto));if(sk===4||sk===5){if(!sArm){sP0=p;sP
 })();
 </script>
 </body></html>
+<style>/* 가격 카드 스크롤 고정: 아이폰에서 휙 넘겨도 카드 칸에서 멈추게 */
+html{scroll-snap-type:y proximity}
+#price .snapstop{position:absolute;left:0;top:0;width:1px;height:1px;pointer-events:none;scroll-snap-align:start;scroll-snap-stop:always}</style>
+<script>(function(){const w=document.querySelector('#price .pin');if(!w)return;const m=document.createElement('i');m.className='snapstop';m.setAttribute('aria-hidden','true');w.appendChild(m);const fit=()=>{const pi=w.firstElementChild;m.style.scrollMarginTop=(parseFloat(pi.style.top)||0)+'px'};fit();addEventListener('load',fit);addEventListener('resize',fit)})();</script>
