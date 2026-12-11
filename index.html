@@ -1643,14 +1643,14 @@ sayShow(r.top>VH*.35?0:Math.max(sK,sAuto));if(sk===4||sk===5){if(!sArm){sP0=p;sP
     // 가격 카드: 칸에 멈추면 혼자 뒤집힘, 스크롤은 그냥 넘어감
     let arm=false,lastS=0,aT=0,rel=0,fT=0,hY2=0,hU2=0;addEventListener('touchstart',()=>{if(performance.now()-lastS>150)arm=true},{passive:true});
     const go=on=>set(on);
-    const f=()=>{lastS=performance.now();clearTimeout(aT);aT=setTimeout(()=>{arm=true},300);if(performance.now()-(window.__jump||0)<150){arm=false;return}
+    const f=()=>{window.__gap=performance.now()-lastS;lastS=performance.now();clearTimeout(aT);aT=setTimeout(()=>{arm=true},300);if(performance.now()-(window.__jump||0)<150){arm=false;return}
       const pi=w.firstElementChild,top=parseFloat(pi.style.top)||0,L=Math.round(w.getBoundingClientRect().top+scrollY-top);
-      if(scrollY<L-innerHeight){cd.classList.remove('done');set(false);return}
+      if(scrollY<L-innerHeight){window.__arr=0;cd.classList.remove('done');set(false);return}
       // 칸에 멈추면 1.2초 뒤 혼자 뒤집힘. 스크롤은 다른 칸이랑 똑같이 그냥 넘어감
       const run=w.offsetHeight-pi.offsetHeight,p=(scrollY-L)/Math.max(1,run);
       // 안 누르고 스크롤해도 누른 것과 똑같이 카메라 전체 화면 → 찰칵 → 체크리스트 (누르기·스크롤 세트)
       if(fsOn){if(Math.abs(scrollY-L)>2){window.__jump=performance.now();window.scrollTo({top:L,behavior:'instant'})}return}
-      if(!cd.classList.contains('flip')&&scrollY>L+24){window.__jump=performance.now();window.scrollTo({top:L,behavior:'instant'});fsGo();return}
+      const nf=!cd.classList.contains('flip');if(nf&&scrollY>=L-2&&!window.__arr)window.__arr=performance.now();if(nf&&scrollY>L+24){const nw=performance.now()>(window.__arr||0)+700;window.__jump=performance.now();window.scrollTo({top:L,behavior:'instant'});if(nw)fsGo();return}
       bx.style.top=cd.offsetTop+'px';bx.style.minHeight=cd.offsetHeight+'px';const wasUp=bx.classList.contains('up');bx.classList.toggle('up',cd.classList.contains('flip')&&!cd.classList.contains('done')&&p>.25);
       // 체크리스트 올라오면 1.6초 그 자리에 멈춤 (다음 칸이 바로 따라오지 않게)
       if(!wasUp&&bx.classList.contains('up')){hY2=scrollY;hU2=performance.now()+1600}
@@ -1702,13 +1702,13 @@ sayShow(r.top>VH*.35?0:Math.max(sK,sAuto));if(sk===4||sk===5){if(!sArm){sP0=p;sP
   function gStops(){GS=[];const yOf=e=>e.getBoundingClientRect().top+scrollY;
     const sy=yOf(say),sr=say.offsetHeight-VH;[.30].forEach(f=>GS.push({y:Math.round(sy+sr*f)}));
     
-    $$('.pin[data-pin]').forEach(w=>{if(!w.offsetParent)return;const pi=w.firstElementChild;GS.push({y:Math.round(yOf(w)-(parseFloat(pi.style.top)||0))})});
+    $$('.pin[data-pin]').forEach(w=>{if(!w.offsetParent)return;const pi=w.firstElementChild;GS.push({w:w,y:Math.round(yOf(w)-(parseFloat(pi.style.top)||0))})});
     GS.sort((a,b)=>a.y-b.y)}
   addEventListener('scroll',()=>{const y=scrollY;
     if(performance.now()-(window.__jump||0)<150){gLast=y;return}
     if(gLock!==null){if(Math.abs(y-gLock)>4)window.scrollTo({top:gLock,behavior:'instant'});gLast=gLock;return}
-    for(const s of GS){if(y<s.y-VH*.5)s.done=false;
-      if(!s.done&&gLast<s.y-2&&y>s.y+40){s.done=true;gLock=s.y;window.scrollTo({top:s.y,behavior:'instant'});setTimeout(()=>{gLock=null},650);gLast=s.y;return}}
+    for(const s of GS){if(s.w)s.y=Math.round(s.w.getBoundingClientRect().top+y-(parseFloat(s.w.firstElementChild.style.top)||0));if(y<s.y-VH*.5)s.done=false;
+      if(!s.done&&gLast<s.y-2&&y>s.y+40){s.done=true;s.t=performance.now();gLock=s.y;window.scrollTo({top:s.y,behavior:'instant'});setTimeout(()=>{gLock=null},650);gLast=s.y;return}}
     gLast=y},{passive:true});
   pins();covers();bgs();gStops();window.flxFit&&flxFit();addEventListener('load',()=>{pins();covers();bgs();gStops();window.flxFit&&flxFit()});
   // 7 세 걸음: 선이 옆으로 그어지고 단계가 차례로 켜짐
@@ -1759,4 +1759,6 @@ sayShow(r.top>VH*.35?0:Math.max(sK,sAuto));if(sk===4||sk===5){if(!sArm){sP0=p;sP
   addEventListener('scroll',dk,{passive:true});dk();
 })();
 </script>
+<style>#price .fcd.flip .fin3{transform:none!important}#price .fb.cam{display:none!important}</style>
+<script>addEventListener('touchstart',function(){window.__tIn=performance.now()},{passive:true});addEventListener('wheel',function(){window.__tIn=performance.now()},{passive:true});</script>
 </body></html>
