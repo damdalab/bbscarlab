@@ -1643,14 +1643,14 @@ sayShow(r.top>VH*.35?0:Math.max(sK,sAuto));if(sk===4||sk===5){if(!sArm){sP0=p;sP
     // 가격 카드: 칸에 멈추면 혼자 뒤집힘, 스크롤은 그냥 넘어감
     let arm=false,lastS=0,aT=0,rel=0,fT=0,hY2=0,hU2=0;addEventListener('touchstart',()=>{if(performance.now()-lastS>150)arm=true},{passive:true});
     const go=on=>set(on);
-    const f=()=>{lastS=performance.now();clearTimeout(aT);aT=setTimeout(()=>{arm=true},300);if(performance.now()-(window.__jump||0)<150){arm=false;return}
+    const f=()=>{window.__gap=performance.now()-lastS;lastS=performance.now();clearTimeout(aT);aT=setTimeout(()=>{arm=true},300);if(performance.now()-(window.__jump||0)<150){arm=false;return}
       const pi=w.firstElementChild,top=parseFloat(pi.style.top)||0,L=Math.round(w.getBoundingClientRect().top+scrollY-top);
       if(scrollY<L-innerHeight){window.__arr=0;cd.classList.remove('done');set(false);return}
       // 칸에 멈추면 1.2초 뒤 혼자 뒤집힘. 스크롤은 다른 칸이랑 똑같이 그냥 넘어감
       const run=w.offsetHeight-pi.offsetHeight,p=(scrollY-L)/Math.max(1,run);
       // 안 누르고 스크롤해도 누른 것과 똑같이 카메라 전체 화면 → 찰칵 → 체크리스트 (누르기·스크롤 세트)
       if(fsOn){if(Math.abs(scrollY-L)>2){window.__jump=performance.now();window.scrollTo({top:L,behavior:'instant'})}return}
-      const nf=!cd.classList.contains('flip');if(nf&&scrollY>=L-2&&!window.__arr)window.__arr=performance.now();if(nf&&scrollY>L+24){window.__jump=performance.now();window.scrollTo({top:L,behavior:'instant'});if((window.__tIn||0)>(window.__arr||0)+300)fsGo();return}
+      const nf=!cd.classList.contains('flip');if(nf&&scrollY>=L-2&&!window.__arr)window.__arr=performance.now();if(nf&&scrollY>L+24){const nw=performance.now()>(window.__arr||0)+300&&((window.__gap||0)>250||performance.now()>(window.__arr||0)+2500||(window.__tIn||0)>(window.__arr||0)+300);window.__jump=performance.now();window.scrollTo({top:L,behavior:'instant'});if(nw)fsGo();return}
       bx.style.top=cd.offsetTop+'px';bx.style.minHeight=cd.offsetHeight+'px';const wasUp=bx.classList.contains('up');bx.classList.toggle('up',cd.classList.contains('flip')&&!cd.classList.contains('done')&&p>.25);
       // 체크리스트 올라오면 1.6초 그 자리에 멈춤 (다음 칸이 바로 따라오지 않게)
       if(!wasUp&&bx.classList.contains('up')){hY2=scrollY;hU2=performance.now()+1600}
