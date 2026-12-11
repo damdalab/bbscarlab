@@ -1650,7 +1650,7 @@ sayShow(r.top>VH*.35?0:Math.max(sK,sAuto));if(sk===4||sk===5){if(!sArm){sP0=p;sP
       const run=w.offsetHeight-pi.offsetHeight,p=(scrollY-L)/Math.max(1,run);
       // 안 누르고 스크롤해도 누른 것과 똑같이 카메라 전체 화면 → 찰칵 → 체크리스트 (누르기·스크롤 세트)
       if(fsOn){if(Math.abs(scrollY-L)>2){window.__jump=performance.now();window.scrollTo({top:L,behavior:'instant'})}return}
-      if(!cd.classList.contains('flip')&&scrollY>L+4){document.documentElement.style.overflow='hidden';document.body.style.overflow='hidden';window.__jump=performance.now();window.scrollTo({top:L,behavior:'instant'});fsGo();[60,200,400].forEach(function(d){setTimeout(function(){if(fsOn&&Math.abs(scrollY-L)>2){window.__jump=performance.now();window.scrollTo({top:L,behavior:'instant'})}},d)});return}
+      if(!cd.classList.contains('flip')&&scrollY>L+24){const gs=GS.find(s=>Math.abs(s.y-L)<4);if(gs&&(!gs.done||gLock!==null))return;window.__jump=performance.now();window.scrollTo({top:L,behavior:'instant'});fsGo();return}
       bx.style.top=cd.offsetTop+'px';bx.style.minHeight=cd.offsetHeight+'px';const wasUp=bx.classList.contains('up');bx.classList.toggle('up',cd.classList.contains('flip')&&!cd.classList.contains('done')&&p>.25);
       // 체크리스트 올라오면 1.6초 그 자리에 멈춤 (다음 칸이 바로 따라오지 않게)
       if(!wasUp&&bx.classList.contains('up')){hY2=scrollY;hU2=performance.now()+1600}
